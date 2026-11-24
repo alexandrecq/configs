@@ -263,6 +263,14 @@ gcert_if_needed() {
   fi
 }
 
+# Turns off the mouse and focus reporting that a remote tmux leaves on
+# when its ssh connection dies.
+reset_terminal_modes() {
+  if [[ -t 1 ]]; then
+    printf '\033[?1000l\033[?1002l\033[?1003l\033[?1006l\033[?1004l'
+  fi
+}
+
 # Connect to a host defined by $DEFAULT_SSH_HOST, ensure gcert on the remote,
 # and start/attach to tmx2 session 'work'.
 # Usage: ssh_work
@@ -274,7 +282,11 @@ ssh_work() {
   # The command to run on the remote machine
   local remote_cmd="gcertstatus -nocheck_ssh -check_remaining=1h || gcert_cloudtop; tmx2 new -A -s work"
 
-  ssh "${host}" -t -- /bin/zsh -c "${remote_cmd}"
+  ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+    "${host}" -t -- /bin/zsh -c "${remote_cmd}"
+  local ssh_status=$?
+  reset_terminal_modes
+  return "${ssh_status}"
 }
 
 # If new-session fails, maybe session already exists, so attach it

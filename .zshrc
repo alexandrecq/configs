@@ -159,6 +159,10 @@ fi
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
+if (( $+functions[reset_terminal_modes] )); then
+    autoload -Uz add-zsh-hook
+    add-zsh-hook precmd reset_terminal_modes
+fi
 if [ -f ~/.zshrc.local ]; then
     . ~/.zshrc.local
 fi
