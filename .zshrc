@@ -88,6 +88,13 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
+# Vi mode. Must come after oh-my-zsh, which sets the emacs keymap.
+bindkey -v
+export KEYTIMEOUT=1
+bindkey -M viins '^A' beginning-of-line
+bindkey -M viins '^E' end-of-line
+bindkey -M viins '^R' history-incremental-search-backward
+
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
