@@ -94,6 +94,12 @@ export KEYTIMEOUT=1
 bindkey -M viins '^A' beginning-of-line
 bindkey -M viins '^E' end-of-line
 bindkey -M viins '^R' history-incremental-search-backward
+bindkey -M viins '^K' kill-line
+bindkey -M viins '^[f' forward-word
+bindkey -M viins '^[b' backward-word
+bindkey -M viins '^[d' kill-word
+bindkey -M viins '^[.' insert-last-word
+bindkey -M viins '^[^?' backward-kill-word
 
 # User configuration
 
