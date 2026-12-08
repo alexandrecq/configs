@@ -8,7 +8,6 @@ Install Homebrew
 Install kitty
     ~/.config/kitty included in ~/.configs repo
 Clone ~/.configs repo
-    clone kitty-smart-tab submodule
 Install oh-my-zsh & p10k
     install optional plugins by cloning, not with brew:
         git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
